@@ -1,0 +1,1 @@
+// Placeholder for thermal-aware scheduling and downscaling loops
