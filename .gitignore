@@ -1,0 +1,23 @@
+# Project SECS Git Ignore
+
+# Agent configuration directories
+.agents/
+
+# Build outputs
+edge/build/
+**/Debug/
+**/Release/
+*.exe
+*.o
+*.obj
+
+# Python caches and virtual environments
+__pycache__/
+**/__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Telemetry data logs
+telemetry/*.log
+telemetry/*.csv
