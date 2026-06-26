@@ -18,6 +18,12 @@ typedef __mavlink_message mavlink_message_t;
 
 namespace secs {
 
+#ifdef _WIN32
+using SocketType = uintptr_t;
+#else
+using SocketType = int;
+#endif
+
 /**
  * @brief Thread-safe telemetry snapshot representing the state of the drone.
  * 
@@ -191,7 +197,7 @@ private:
 
 
     // File descriptor/handle of the open socket.
-    int m_socketFd;
+    SocketType m_socketFd;
 
 
     // Multi-threaded state execution flag.
