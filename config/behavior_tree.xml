@@ -1,1 +1,31 @@
-<!-- Behavior Tree XML definition structure -->
+<!-- Behavior Tree Definition for SECS Mission Orchestrator -->
+<root mainTreeToExecute="mainMissionTree">
+    <BehaviorTree ID="mainMissionTree">
+        <Sequence name="rootSequence">
+            <!-- Safety and Environmental Checks (Run continuously) -->
+            <Fallback name="safetyMonitor">
+                <Sequence name="rthCheck">
+                    <Condition ID="isBatterySufficient"/>
+                    <Condition ID="isVioTrackingHealthy"/>
+                </Sequence>
+                <!-- If safety conditions fail, trigger Return-to-Home -->
+                <Action ID="triggerReturnToHome"/>
+            </Fallback>
+
+            <!-- Mission Phases -->
+            <Sequence name="missionPhases">
+                <Action ID="takeoff"/>
+                <Action ID="navigateToSearchArea"/>
+                <Fallback name="targetSearchLoop">
+                    <Sequence name="detectionHandling">
+                        <Condition ID="isTargetDetected"/>
+                        <Action ID="hoverAndTrackTarget"/>
+                    </Sequence>
+                    <Action ID="scanPattern"/>
+                </Fallback>
+                <Action ID="returnToLaunch"/>
+                <Action ID="land"/>
+            </Sequence>
+        </Sequence>
+    </BehaviorTree>
+</root>

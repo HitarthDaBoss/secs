@@ -1,1 +1,34 @@
-# System parameter configuration (aerodynamics, weights, battery limits)
+# SECS Autopilot Configuration Parameters
+
+# Companion Computer Configuration
+companion:
+  targetIp: "127.0.0.1"      # Pixhawk/SITL receiver target IP
+  localPort: 14540           # Local listening port
+  targetPort: 14557          # Flight stack input port
+  telemetryRateHz: 50.0     # Target rate for streaming MAV_ODOMETRY to Pixhawk
+
+# Flight Controller Limits (PX4 / ArduPilot)
+flightLimits:
+  maxVelocityXyMs: 10.0    # Hard limit on horizontal speed
+  maxVelocityZMs: 3.0      # Hard limit on ascent/descent rate
+  maxRollPitchDeg: 35.0    # Maximum tilt angle
+  maxYawRateDegs: 45.0     # Maximum rotational speed
+
+# Thermal Management Thresholds
+thermal:
+  tempMonitorPath: "/sys/devices/virtual/thermal/thermal_zone0/temp"
+  criticalTempCelsius: 80.0 # Temperature at which scheduling downscaling is triggered
+  cooldownTempCelsius: 75.0 # Temperature at which downscaled tasks return to normal
+
+# Battery and Fail-Safe Parameters
+battery:
+  capacityMah: 5000.0        # Payload battery capacity
+  voltageCells: 4            # LiPo cell count (e.g. 4S)
+  minCellVoltageV: 3.5     # Minimum threshold per cell before warning
+  rthEnergyBufferPct: 125  # Abort mission when remaining power drops to 125% of calculated return cost
+
+# Optical Flow Fallback Specs
+sensorsFallback:
+  minVioConfidence: 0.15    # Lower limit on visual tracker confidence before override
+  minLux: 10.0               # Minimum ambient illumination threshold
+  maxLidarDistanceM: 4.0   # Altitude limit for optical flow hover reliability
